@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiago Advincula | Consoles Novos &amp; Seminovos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Joy-Con Snap-Click Loading Screen -->
+  <div class="joycon-loader" id="joyconLoader" aria-hidden="true">
+    <div class="loader-stage">
+      <div class="loader-snap-ring"></div>
+      <div class="loader-joycons">
+        <div class="loader-jc loader-jc-left">
+          <span class="ljc-stick"></span>
+          <span class="ljc-pad"></span>
+        </div>
+        <div class="loader-jc loader-jc-right">
+          <span class="ljc-btns"></span>
+          <span class="ljc-stick"></span>
+        </div>
+      </div>
+      <span class="loader-label">THIAGO ADVINCULA</span>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navbar (Mario-style with yellow active pill) -->
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <a href="#inicio" class="brand-logo" aria-label="Início">
+        <span class="logo-word">THIAGO</span><span class="logo-word accent">ADVINCULA</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-pill active">Início</a>
+        <a href="#destaques" class="nav-pill">Consoles</a>
+        <a href="#desbloqueio" class="nav-pill">Desbloqueio</a>
+        <a href="#faq" class="nav-pill">Dúvidas</a>
+      </nav>
+
+      <div class="top-bar-actions">
+        <button class="nav-quote-btn" id="openCartBtn">
+          Carrinho <span class="quote-badge" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Tall Seamless Hero -->
+  <section id="inicio" class="hero-fullbleed">
+    <!-- GSAP Decorative Gaming Shapes -->
+    <div class="gsap-deco hero-deco deco-1" aria-hidden="true">✦</div>
+    <div class="gsap-deco hero-deco deco-2" aria-hidden="true">+</div>
+    <div class="gsap-deco hero-deco deco-3" aria-hidden="true">○</div>
+    <div class="gsap-deco hero-deco deco-4" aria-hidden="true">★</div>
+
+    <div class="container hero-inner">
+      <div class="hero-text-box">
+        <h1>Consoles Novos &amp; Seminovos Prontos para Jogar</h1>
+        <p>
+          Switch OLED, V2 e Lite com revisão técnica de bancada e opção de desbloqueio em hardware. Sem inclusão de jogos ou ROMs piratas.
+        </p>
+        <div class="hero-actions">
+          <a href="#destaques" class="btn-yellow">Ver Consoles →</a>
+          <button class="btn-white-hero" id="heroCartBtn">Ver Carrinho</button>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/hero-banner.jpg" alt="Console portátil híbrido com tela ligada e controles neon azul e vermelho" class="hero-console-art" />
+      </div>
+    </div>
+    <div class="hero-wave-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 52" preserveAspectRatio="none">
+        <path fill="#ffffff" d="M0,24 C360,56 1080,-8 1440,28 L1440,52 L0,52 Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Section 2: Consoles em destaque (White Section) -->
+  <section id="destaques" class="catalog-section">
+    <div class="catalog-watermark" aria-hidden="true">SWITCH</div>
+    <div class="container catalog-content">
+      <div class="catalog-header">
+        <h2>Consoles em destaque</h2>
+        <div class="red-header-controls">
+          <div class="filter-group" role="tablist" aria-label="Filtrar modelos">
+            <button class="filter-chip active" data-filter="all">Todos</button>
+            <button class="filter-chip" data-filter="novo">Novos</button>
+            <button class="filter-chip" data-filter="seminovo">Seminovos</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-track" id="catalogTrack">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <div class="carousel-nav">
+        <button class="circle-arrow" id="prevSlide" aria-label="Anterior">←</button>
+        <div class="carousel-dashes" id="carouselDots"></div>
+        <button class="circle-arrow" id="nextSlide" aria-label="Próximo">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Model Comparator (#comparar) -->
+  <section id="comparar" class="compare-section">
+    <div class="container">
+      <div class="compare-header">
+        <div>
+          <h2>Compare os modelos</h2>
+          <p>Alterne entre as versões para escolher o Switch ideal para o seu jeito de jogar.</p>
+        </div>
+        <div class="compare-tabs" role="tablist" aria-label="Comparar modelos de Switch">
+          <button class="compare-tab active" data-compare="oled">Switch OLED</button>
+          <button class="compare-tab" data-compare="v2">Switch V2</button>
+          <button class="compare-tab" data-compare="lite">Switch Lite</button>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="compare-media">
+          <img src="assets/console-oled.jpg" alt="Switch OLED" id="compareImg" />
+        </div>
+        <div class="compare-info">
+          <h3 id="compareTitle">Switch OLED 64GB</h3>
+          <p id="compareDesc">Tela vibrante de 7 polegadas com contraste superior, áudio aprimorado e base reforçada para jogar na mesa ou na TV.</p>
+
+          <div class="compare-specs">
+            <div class="spec-row">
+              <div class="spec-top"><span>Tela</span><strong id="valScreen">7" OLED</strong></div>
+              <div class="spec-bar"><div class="spec-bar-fill" id="barScreen" style="width: 98%;"></div></div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-top"><span>Bateria</span><strong id="valBattery">Até 9h</strong></div>
+              <div class="spec-bar"><div class="spec-bar-fill" id="barBattery" style="width: 92%;"></div></div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-top"><span>Portabilidade</span><strong id="valPort">Híbrido</strong></div>
+              <div class="spec-bar"><div class="spec-bar-fill" id="barPort" style="width: 82%;"></div></div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-top"><span>Modo TV</span><strong id="valTv">Sim • Dock</strong></div>
+              <div class="spec-bar"><div class="spec-bar-fill" id="barTv" style="width: 100%;"></div></div>
+            </div>
+          </div>
+
+          <div class="compare-actions">
+            <div class="compare-price" id="comparePrice">R$ 2.690,00</div>
+            <button class="btn-red-pill" id="compareAddBtn">Adicionar ao carrinho</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smooth Red Wave Entry -->
+  <div class="red-wave-top" aria-hidden="true">
+    <svg viewBox="0 0 1440 52" preserveAspectRatio="none">
+      <path fill="#e60012" d="M0,26 C320,58 1120,-6 1440,26 L1440,52 L0,52 Z"></path>
+    </svg>
+  </div>
+
+  <!-- Section 3: Sobre os consoles e o desbloqueio (Red Section with Jagged Bottom) -->
+  <section id="desbloqueio" class="red-unlock-section">
+    <div class="pattern-drift" aria-hidden="true"></div>
+    <div class="gsap-deco unlock-deco u-deco-1" aria-hidden="true">+</div>
+    <div class="gsap-deco unlock-deco u-deco-2" aria-hidden="true">★</div>
+    <div class="container">
+      <div class="unlock-heading">
+        <h2>Sobre os consoles e o desbloqueio</h2>
+        <p>Entenda como revisamos cada aparelho em bancada e como funciona a instalação do desbloqueio em hardware.</p>
+      </div>
+
+      <div class="two-col-cards">
+        <article class="feature-big-card">
+          <div class="big-card-banner">
+            <img src="assets/banner-bancada.jpg" alt="Bancada técnica de revisão de consoles" class="big-card-img" loading="lazy" />
+            <div class="big-card-scrim"></div>
+            <div class="big-card-banner-content">
+              <h3>Revisão Técnica &amp; Seminovos</h3>
+            </div>
+          </div>
+          <div class="big-card-body">
+            <h4>Seminovos com padrão de novo</h4>
+            <p>Cada console seminovo passa por inspeção completa antes de entrar na vitrine, garantindo ótimo desempenho térmico e controles precisos.</p>
+            <ul class="big-card-list">
+              <li>Higienização interna completa e troca de pasta térmica</li>
+              <li>Testes de tela, bateria, leitor de cartão, dock e Wi-Fi</li>
+              <li>Analógicos calibrados e garantia da loja</li>
+            </ul>
+            <a href="#destaques" class="btn-red-pill">Ver modelos revisados</a>
+          </div>
+        </article>
+
+        <article class="feature-big-card">
+          <div class="big-card-banner">
+            <img src="assets/banner-modchip.svg" alt="Instalação de modchip em placa de precisão" class="big-card-img" loading="lazy" />
+            <div class="big-card-scrim"></div>
+            <div class="big-card-banner-content">
+              <h3>Como funciona o Desbloqueio em Hardware</h3>
+            </div>
+          </div>
+          <div class="big-card-body">
+            <h4>Instalação limpa em OLED, V2 e Lite</h4>
+            <p>O desbloqueio via modchip é feito por microsolda em bancada especializada, preservando o funcionamento original do console.</p>
+            <ul class="big-card-list">
+              <li>Backup seguro da NAND e sistema base organizado</li>
+              <li>Possibilidade de alternar entre sistema original e desbloqueado</li>
+              <li>Garantia da loja — não incluímos jogos ou ROMs piratas</li>
+            </ul>
+            <a href="#destaques" class="btn-red-pill">Explorar desbloqueados</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Jagged zig-zag bottom edge -->
+    <div class="jagged-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <polygon fill="#ffffff" points="0,70 0,30 75,60 155,15 245,55 330,10 420,58 510,20 600,62 695,12 785,54 880,18 970,60 1060,15 1155,56 1245,14 1345,55 1440,22 1440,70"></polygon>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Section 4: Game Showcase Strip + Seamless Yellow Ribbon -->
+  <section class="strip-section">
+    <div class="strip-watermark" aria-hidden="true">AVENTURA • CORRIDA • RPG • SIMULAÇÃO •</div>
+    <div class="strip-cards">
+      <div class="strip-tile">
+        <img src="assets/game-adventure.jpg" alt="Mundos de plataforma e aventura" loading="lazy" />
+        <span class="strip-label">Aventura</span>
+      </div>
+      <div class="strip-tile">
+        <img src="assets/game-racing.jpg" alt="Corridas arcade 3D em alta velocidade" loading="lazy" />
+        <span class="strip-label">Corrida</span>
+      </div>
+      <div class="strip-tile">
+        <img src="assets/game-rpg.jpg" alt="Exploração em mundo aberto de fantasia" loading="lazy" />
+        <span class="strip-label">RPG</span>
+      </div>
+      <div class="strip-tile">
+        <img src="assets/game-cozy.jpg" alt="Vila aconchegante na ilha" loading="lazy" />
+        <span class="strip-label">Simulação</span>
+      </div>
+      <div class="strip-tile">
+        <img src="assets/game-space.jpg" alt="Aventura espacial em planeta cristalino" loading="lazy" />
+        <span class="strip-label">Espaço</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Double-Curved Yellow Wave Ribbon (smooth white -> yellow -> white) -->
+  <div class="yellow-wave-ribbon" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path fill="#FFD100" d="M0,22 C240,56 480,-4 720,26 C960,56 1200,2 1440,24 L1440,68 C1200,44 960,92 720,62 C480,32 240,86 0,64 Z"></path>
+    </svg>
+  </div>
+
+  <!-- Section 5: Wide Cart Banner (Consoles inside Shopping Cart) -->
+  <section id="pedido" class="categories-section">
+    <div class="container">
+      <div class="wide-red-banner">
+        <div class="gsap-deco cart-deco c-deco-1" aria-hidden="true">★</div>
+        <div class="gsap-deco cart-deco c-deco-2" aria-hidden="true">✦</div>
+        <div class="wide-banner-text">
+          <h2>Monte seu carrinho e finalize seu pedido</h2>
+          <p>Escolha seu console novo ou seminovo, revise os itens no carrinho e finalize direto com nosso atendimento.</p>
+          <button class="btn-white-pill" id="bannerOpenCartBtn">Abrir carrinho</button>
+        </div>
+
+        <div class="wide-banner-cart-art" aria-hidden="true">
+          <div class="cart-consoles-cluster">
+            <img src="assets/console-lite.jpg" alt="" class="cart-console-card cc-left" loading="lazy" />
+            <img src="assets/console-oled.jpg" alt="" class="cart-console-card cc-center" loading="lazy" />
+            <img src="assets/console-v2.jpg" alt="" class="cart-console-card cc-right" loading="lazy" />
+          </div>
+          <svg class="cart-basket-svg" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cart Handle -->
+            <path d="M18 22 H46 L68 96 H228 L254 34 H56" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Cart Basket Body -->
+            <path d="M56 34 H254 L228 96 H68 Z" fill="rgba(255,255,255,0.2)" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+            <!-- Basket Grid Lines -->
+            <line x1="102" y1="36" x2="112" y2="94" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="154" y1="36" x2="154" y2="94" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="206" y1="36" x2="196" y2="94" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="66" y1="65" x2="241" y2="65" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round"/>
+            <!-- Cart Wheels -->
+            <circle cx="92" cy="122" r="13" fill="#ffd100" stroke="#ffffff" stroke-width="4"/>
+            <circle cx="206" cy="122" r="13" fill="#ffd100" stroke="#ffffff" stroke-width="4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Clean FAQ -->
+  <section id="faq" class="faq-section">
+    <div class="container faq-box">
+      <h2 class="centered-title">Perguntas Frequentes</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            <span>Os consoles vêm com jogos ou ROMs?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <p>Não. Trabalhamos apenas com venda de hardware, acessórios e configuração técnica do sistema base, sem distribuição de jogos ou arquivos não licenciados.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            <span>Qual a diferença entre Novo e Seminovo?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <p>O modelo Novo é aparelho sem uso prévio (aberto apenas se o cliente optar pelo desbloqueio em hardware). O Seminovo passa por revisão completa de bancada antes da venda.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false">
+            <span>Como funciona a compra pelo carrinho?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <p>Adicione os consoles desejados ao carrinho, ajuste as quantidades na aba lateral e clique em "Finalizar pedido" para enviar ou copiar o resumo completo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Wave Legal Strip + Red Bar + Multi-Column Footer -->
+  <div class="dark-wave-top" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+      <path fill="#1c1c1e" d="M0,24 C360,55 1080,-10 1440,24 L1440,48 L0,48 Z"></path>
+    </svg>
+  </div>
+  <section class="legal-band">
+    <div class="container legal-band-inner">
+      <p>
+        Loja e assistência técnica independente. Todas as marcas registradas citadas pertencem aos seus respectivos proprietários. Não comercializamos software ou jogos não licenciados.
+      </p>
+      <span class="age-badge">LOJA</span>
+    </div>
+  </section>
+
+  <div class="footer-red-bar">
+    <span class="footer-pill-logo">THIAGO ADVINCULA</span>
+  </div>
+
+  <footer class="main-footer">
+    <div class="container footer-cols">
+      <div>
+        <h5>Sobre a Loja</h5>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#desbloqueio">Desbloqueio &amp; Bancada</a></li>
+          <li><a href="#faq">Dúvidas Frequentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Consoles</h5>
+        <ul>
+          <li><a href="#destaques">Switch OLED</a></li>
+          <li><a href="#destaques">Switch V2</a></li>
+          <li><a href="#destaques">Switch Lite</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Atendimento</h5>
+        <ul>
+          <li><a href="#pedido">Finalizar Pedido</a></li>
+          <li><a href="#destaques">Carrinho</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Side Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="quote-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Seu Carrinho</h3>
+      <button class="drawer-close" id="closeDrawerBtn" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer-list" id="cartList"></div>
+    <div class="drawer-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+      <button class="btn-red-pill btn-block" id="checkoutBtn">Finalizar pedido</button>
+      <p class="copy-feedback" id="copyFeedback"></p>
+    </div>
+  </aside>
+
+  <!-- Quick-View & Kit Configurator Modal -->
+  <div class="product-modal-backdrop" id="productModal" hidden>
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close-btn" id="closeModalBtn" aria-label="Fechar detalhes">✕</button>
+      <div class="modal-media">
+        <img src="assets/console-oled.jpg" alt="" id="modalImg" />
+      </div>
+      <div class="modal-body">
+        <h3 id="modalTitle">Switch OLED 64GB — Novo</h3>
+        <p id="modalMeta">Tela 7" • Desbloqueio em hardware • Garantia da loja</p>
+
+        <div class="kit-selector">
+          <span class="kit-label">Escolha o Kit / Armazenamento:</span>
+          <div class="kit-options" id="kitOptions">
+            <button type="button" class="kit-pill active" data-kit-add="0" data-kit-name="Console Padrão">
+              Console Padrão <small>+ R$ 0</small>
+            </button>
+            <button type="button" class="kit-pill" data-kit-add="120" data-kit-name="MicroSD 128GB">
+              + MicroSD 128GB <small>+ R$ 120</small>
+            </button>
+            <button type="button" class="kit-pill" data-kit-add="240" data-kit-name="MicroSD 256GB + Case">
+              + MicroSD 256GB + Case <small>+ R$ 240</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <strong class="modal-price" id="modalPrice">R$ 2.690,00</strong>
+          <button class="btn-red-pill" id="modalAddBtn">Adicionar ao carrinho</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</button>
+
+  <!-- Cart Toast Notification -->
+  <div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
